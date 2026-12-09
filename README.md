@@ -1,49 +1,27 @@
-<a href="https://github.com/kisbalazspatrik/nextjs-saas-landing/">
-    <img width="100%" src="https://i.imgur.com/XjcKIXF.png">
-  </a>
+# ForAIMentors — Next.js landing page
 
-# Stargate: NextJS SaaS Project Template
+Converted from the supplied ForAIMentors team-photo HTML prototype. The original forest-green, ivory and terracotta design, text, sections, and interactions are preserved. The responsive hero now uses the original locally stored WebP at all screen sizes.
 
-Stargate is a modern SaaS Landing Page template built with NextJS. It's designed to provide a seamless and engaging experience for showcasing software products, especially those in the tech and startup niches.
+## Run locally
 
-## Getting started
-
-To get started, clone this repository and run `npm install` to install all the necessary packages.
+Requires Node.js 20.9+ (Node 22 recommended).
 
 ```bash
-git clone https://github.com/kisbalazspatrik/nextjs-saas-landing.git
-cd nextjs-saas-landing
 npm install
-```
-
-Finally, run the development server using npm run dev.
-
-```bash
 npm run dev
 ```
 
-## Features
+Open http://localhost:3000. Use `npm run build` for the production build and `npm start` to serve it. `npm run typecheck` runs TypeScript checks after dependency installation.
 
-This template includes the following features:
+## Optional integrations
 
-- Engaging Landing Page: A captivating front page to showcase your product's features and benefits.
-- Responsive Design: Optimized for a smooth experience on any device.
-- NextJS Performance: Leveraging NextJS for fast, server-side rendered pages.
-- Stylish UI Components: Integrated with Chakra UI for elegant and customizable components.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_CALENDLY_URL` to your actual booking link. `NEXT_PUBLIC_CONTACT_EMAIL` enables a mailto draft in the user's email client; it does not send email from a server. Without these variables, the booking and contact controls explicitly display prototype notices. For actual email delivery, integrate a server-side email provider. No secret credentials should be placed in public environment variables.
 
-## Contributing
+## Source layout
 
-Contributions are welcome! To contribute, simply fork this repository, create a new branch with your changes, and submit a pull request. Please make sure to follow the code of conduct and the contributing guidelines.
+- `app/`: App Router page, metadata and original CSS.
+- `components/`: React sections with state-driven service selection, insights filtering, article overview dialogs, FAQ and contact.
+- `lib/content.ts`: service, article and FAQ content from the HTML prototype. Full articles were not provided; the RAG category has no articles yet.
+- `public/images/team.webp`: exact supplied photo, credited to Cherrydeck / Unsplash. Verify the photo usage rights for your deployment.
 
-## License
-
-This project is licensed under the MIT License.
-
-<div style="display: flex;gap:8px;">
-<a href="https://github.com/kisbalazspatrik/nextjs-saas-landing/issues">
-    <img src="https://img.shields.io/github/issues/kisbalazspatrik/nextjs-saas-landing?color=0088ff&style=for-the-badge&logo=github"/>
-  </a>
-<a href="https://github.com/kisbalazspatrik/nextjs-saas-landing/pulls">
-    <img src="https://img.shields.io/github/issues-pr/kisbalazspatrik/nextjs-saas-landing?color=0088ff&style=for-the-badge&logo=github"/>
-  </a>
-</div>
+No external image fetches or font downloads are required. No fabricated booking URL or contact address is included.

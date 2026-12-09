@@ -1,0 +1,4 @@
+"use client";
+import {useState} from 'react';
+import {faqs} from '../lib/content';
+export default function FAQ(){const [active,setActive]=useState(0);return (<section className="section faq" id="faq"><div className="wrap"><div><div className="eyebrow">05 / FAQ</div><h2>Good to know.</h2><p className="lead">Find out how our network, learning and collaboration work.</p><div className="faq-tabs" role="group" aria-label="FAQ categories">{faqs.map(([name,questions],i)=><button type="button" className={`faq-tab${active===i?' active':''}`} aria-pressed={active===i} key={name} onClick={()=>setActive(i)}>{name}<span>{String(questions.length).padStart(2,'0')}</span></button>)}</div></div><div className="questions" id="questions" key={active}><h3>{faqs[active][0]}</h3>{faqs[active][1].map(([question,answer],i)=><details key={question} open={i===0}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>);}
