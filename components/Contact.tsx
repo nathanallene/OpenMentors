@@ -6,7 +6,7 @@ export default function Contact() {
   const dialog = useRef<HTMLDialogElement>(null);
   const bookingUrl = process.env.NEXT_PUBLIC_CALENDLY_URL;
   const contactEmail =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jordan@beailead.com";
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@foraimentors.com";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
